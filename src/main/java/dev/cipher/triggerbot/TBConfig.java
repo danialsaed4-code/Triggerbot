@@ -28,7 +28,8 @@ public final class TBConfig {
     public boolean smartCrits = true;
     public int critDelayMin = 0, critDelayMax = 1; // ticks after fall starts
     public int critMaxWait = 12;                    // max ticks to wait for fall while rising
-
+    public boolean critOnly = false;
+    
     // misses
     public boolean missEnabled = false;
     public int missChance = 10; // percent
