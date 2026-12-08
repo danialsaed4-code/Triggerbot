@@ -88,7 +88,12 @@ public final class TriggerBot {
         if (p.getAttackCooldownProgress(0.5f) < threshold) return;
 
         // smart crits: airborne + not sprinting -> wait for the falling phase
-        if (c.smartCrits && !p.isSprinting() && can_crit(p, t)) {
+               if (c.critOnly) {
+            if (p.isSprinting() || !can_crit(p, t) || p.fallDistance <= 0f) return;
+            if (crit_delay_left < 0) crit_delay_left = rnd(c.critDelayMin, c.critDelayMax);
+            if (crit_delay_left > 0) { crit_delay_left--; return; }
+        } else
+                   if (c.smartCrits && !p.isSprinting() && can_crit(p, t)) {
             if (p.fallDistance <= 0f) {
                 if (crit_wait++ < c.critMaxWait) return; // still rising, timeout -> hit anyway
             } else {
