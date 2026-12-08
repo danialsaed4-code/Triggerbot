@@ -67,7 +67,8 @@ public final class TBScreen extends Screen {
                 addDrawableChild(new ValueSlider(right, r2, half, "Delay max", " t", 0, 10, () -> c.delayMax, v -> c.delayMax = v));
             }
             case 2 -> {
-                addDrawableChild(toggle(left, r1, full, "Smart crits", () -> c.smartCrits, v -> c.smartCrits = v));
+                addDrawableChild(toggle(left, r1, half, "Smart crits", () -> c.smartCrits, v -> c.smartCrits = v));
+                addDrawableChild(toggle(right, r1, half, "Crits only", () -> c.critOnly, v -> c.critOnly = v));
                 addDrawableChild(new ValueSlider(left, r2, half, "Crit delay min", " t", 0, 10, () -> c.critDelayMin, v -> c.critDelayMin = v));
                 addDrawableChild(new ValueSlider(right, r2, half, "Crit delay max", " t", 0, 10, () -> c.critDelayMax, v -> c.critDelayMax = v));
                 addDrawableChild(new ValueSlider(left, r3, full, "Max wait for fall", " t", 0, 20, () -> c.critMaxWait, v -> c.critMaxWait = v));
