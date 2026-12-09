@@ -17,9 +17,6 @@ import net.minecraft.util.hit.EntityHitResult;
 import java.util.Random;
 
 public final class TriggerBot {
-    // vanilla 1.21.4 crit needs attack cooldown progress above 0.9; keep a margin
-    public static final float CRIT_FLOOR = 0.93f;
-
     // short status text for the on-screen indicator
     public static String state = "";
 
@@ -143,8 +140,11 @@ public final class TriggerBot {
             return;
         }
 
-        float need = c.mode == TBConfig.MODE_NORMAL ? threshold : Math.max(threshold, CRIT_FLOOR);
-        boolean charged = p.getAttackCooldownProgress(0.5f) >= need;
+        // vanilla crit needs attack charge above 90%; the minimum is set on the Криты tab
+        float need = c.mode == TBConfig.MODE_NORMAL ? threshold : Math.max(threshold, c.critCharge / 100f);
+        float chg = p.getAttackCooldownProgress(0.5f);
+        boolean charged = chg >= need;
+        String wait_charge = "зарядка " + Math.round(chg * 100) + "% из " + Math.round(need * 100) + "%";
         Crit cc = crit_check(p.isOnGround(), bad_context(p, t), p.isSprinting(), p.fallDistance);
 
         if (c.mode == TBConfig.MODE_CRIT_ONLY) {
@@ -155,13 +155,13 @@ public final class TriggerBot {
                 return;
             }
             if (!charged) {
-                state = "зарядка удара";
+                state = wait_charge;
                 return;
             }
             if (!crit_pause(c)) return;
         } else if (c.mode == TBConfig.MODE_SMART) {
             if (!charged) {
-                state = "зарядка удара";
+                state = wait_charge;
                 return;
             }
             if (cc == Crit.RISING && crit_wait++ < c.critMaxWait) {
@@ -170,7 +170,7 @@ public final class TriggerBot {
             }
             if (cc == Crit.READY && !crit_pause(c)) return;
         } else if (!charged) {
-            state = "зарядка удара";
+            state = wait_charge;
             return;
         }
 
