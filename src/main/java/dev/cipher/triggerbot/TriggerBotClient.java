@@ -4,9 +4,9 @@ package dev.cipher.triggerbot;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
+import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.fabricmc.fabric.api.client.screen.v1.Screens;
-import net.minecraft.client.gui.screen.ingame.*;
 import net.minecraft.client.gui.screen.GameMenuScreen;
 import net.minecraft.client.gui.widget.ButtonWidget;
 import net.minecraft.client.option.KeyBinding;
@@ -32,7 +32,7 @@ public final class TriggerBotClient implements ClientModInitializer {
                 c.enabled = !c.enabled;
                 TBConfig.save();
                 if (mc.player != null)
-                    mc.player.sendMessage(Text.literal("Trigger Bot: " + (c.enabled ? "§aON" : "§cOFF")), true);
+                    mc.player.sendMessage(Text.literal("Триггербот: " + (c.enabled ? "§aвключён" : "§cвыключен")), true);
             }
             while (open_key.wasPressed()) {
                 if (mc.currentScreen == null) mc.setScreen(new TBScreen(null));
@@ -40,10 +40,12 @@ public final class TriggerBotClient implements ClientModInitializer {
             TriggerBot.tick(mc);
         });
 
+        HudRenderCallback.EVENT.register((ctx, tick) -> TBScreen.draw_hud(ctx));
+
         // touch-friendly entry point: button in the pause menu
         ScreenEvents.AFTER_INIT.register((mc, screen, w, h) -> {
             if (screen instanceof GameMenuScreen) {
-                Screens.getButtons(screen).add(ButtonWidget.builder(Text.literal("Trigger Bot"),
+                Screens.getButtons(screen).add(ButtonWidget.builder(Text.literal("Триггербот"),
                         b -> mc.setScreen(new TBScreen(screen))).dimensions(6, 6, 90, 20).build());
             }
         });
