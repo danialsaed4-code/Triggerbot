@@ -85,6 +85,7 @@ public final class TBConfig {
         critDelayMin = clamp(critDelayMin, 0, 10);
         critDelayMax = clamp(critDelayMax, 0, 10);
         critMaxWait = clamp(critMaxWait, 0, 20);
+        critCharge = clamp(critCharge, 91, 100);
         missChance = clamp(missChance, 0, 100);
         missGap = clamp(missGap, 0, 20);
     }
