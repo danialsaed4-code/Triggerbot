@@ -12,28 +12,31 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 
 public final class TBConfig {
-    // main / targets
+    public static final int MODE_CRIT_ONLY = 0, MODE_SMART = 1, MODE_NORMAL = 2;
+
     public boolean enabled = false;
-    public boolean players = true;
-    public boolean hostile = true;   // net.minecraft.entity.mob.Monster
-    public boolean passive = false;  // other MobEntity (animals, villagers, golems)
-    public boolean other = false;    // non-mob, non-player (armor stands, boats, crystals...)
+    public int mode = MODE_CRIT_ONLY;
     public boolean weaponOnly = false;
 
-    // timing (percent of attack cooldown, ticks)
-    public int cdMin = 90, cdMax = 100;
-    public int delayMin = 0, delayMax = 2; // reaction delay after crosshair lands on a new target
+    // targets
+    public boolean players = true, hostile = true, passive = false, other = false;
+
+    // timing: attack charge threshold in percent, reaction delay in ticks
+    public int cdMin = 93, cdMax = 100;
+    public int delayMin = 0, delayMax = 2;
 
     // crits
-    public boolean smartCrits = true;
-    public int critDelayMin = 0, critDelayMax = 1; // ticks after fall starts
-    public int critMaxWait = 12;                    // max ticks to wait for fall while rising
-    public boolean critOnly = false;
-    
+    public int critDelayMin = 0, critDelayMax = 1; // ticks to wait after the fall starts
+    public int critMaxWait = 12;                    // smart mode: max ticks to wait for the fall
+
     // misses
     public boolean missEnabled = false;
-    public int missChance = 10; // percent
-    public int missGap = 3;     // min hits between misses
+    public int missChance = 10, missGap = 3;
+
+    // look
+    public boolean hud = true;
+    public int hudPos = 0; // 0 top-left, 1 top-right, 2 bottom-left, 3 bottom-right
+    public int theme = 0;
 
     private static TBConfig inst;
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
@@ -54,6 +57,7 @@ public final class TBConfig {
             inst = null;
         }
         if (inst == null) inst = new TBConfig();
+        inst.sanitize();
     }
 
     public static void save() {
@@ -62,5 +66,25 @@ public final class TBConfig {
             GSON.toJson(inst, w);
         } catch (IOException ignored) {
         }
+    }
+
+    private static int clamp(int v, int lo, int hi) {
+        return Math.max(lo, Math.min(hi, v));
+    }
+
+    // a hand-edited or old config must never push the GUI or the logic out of range
+    void sanitize() {
+        mode = clamp(mode, 0, 2);
+        theme = clamp(theme, 0, 3);
+        hudPos = clamp(hudPos, 0, 3);
+        cdMin = clamp(cdMin, 50, 100);
+        cdMax = clamp(cdMax, 50, 100);
+        delayMin = clamp(delayMin, 0, 10);
+        delayMax = clamp(delayMax, 0, 10);
+        critDelayMin = clamp(critDelayMin, 0, 10);
+        critDelayMax = clamp(critDelayMax, 0, 10);
+        critMaxWait = clamp(critMaxWait, 0, 20);
+        missChance = clamp(missChance, 0, 100);
+        missGap = clamp(missGap, 0, 20);
     }
 }
