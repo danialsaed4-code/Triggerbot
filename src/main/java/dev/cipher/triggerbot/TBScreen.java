@@ -579,4 +579,4 @@ public final class TBScreen extends Screen {
         c.drawText(tr, l1, x + 13, y + 5, C_TXT, true);
         c.drawText(tr, l2, x + 13, y + 16, C_DIM, false);
     }
-}
+                    }
