@@ -218,6 +218,7 @@ public final class TBScreen extends Screen {
                         v -> { c.critDelayMin = v; if (c.critDelayMax < v) c.critDelayMax = v; }));
                 items.add(new WSlider("Пауза в падении до", 0, 10, TBScreen::fmt_ticks, () -> c.critDelayMax,
                         v -> { c.critDelayMax = v; if (c.critDelayMin > v) c.critDelayMin = v; }));
+                items.add(new WSlider("Заряд удара для крита", 91, 100, v -> v + "%", () -> c.critCharge, v -> c.critCharge = v));
                 items.add(new WSlider("Умные: ждать падение не дольше", 0, 20, TBScreen::fmt_ticks, () -> c.critMaxWait,
                         v -> c.critMaxWait = v));
             }
