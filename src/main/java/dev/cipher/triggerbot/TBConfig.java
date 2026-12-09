@@ -28,6 +28,7 @@ public final class TBConfig {
     // crits
     public int critDelayMin = 0, critDelayMax = 1; // ticks to wait after the fall starts
     public int critMaxWait = 12;                    // smart mode: max ticks to wait for the fall
+    public int critCharge = 93;                     // % of attack charge needed before a crit hit (vanilla needs > 90)
 
     // misses
     public boolean missEnabled = false;
